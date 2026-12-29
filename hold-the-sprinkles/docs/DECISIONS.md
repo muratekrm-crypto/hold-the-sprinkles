@@ -9562,3 +9562,12 @@ Numbered, newest last. One or two sentences of reasoning each.
     85% of the strip is right, and 79 to 90% was of the whole piece. The limits are as they were.
   - *Held by* the tests named in D566 and by its twelve pictures in `docs/screenshots/s4/`, taken anew and
     looked at.
+- **D568. Loops over the pieces in the air count, they do not iterate (main session, 2026-12-29;
+  TECH-032).** In a frame in which popping candy went off, `candyPops` in `src/render/renderer.ts` asked
+  `for (const pop of all)` once for every piece in the air, and each time made an iterator and what it
+  returns: 1,505 bytes a frame, averaged over ten seconds of late play, against the limit of 1,500 for one
+  function in `tests/e2e/allocation.spec.ts`, which so failed by a hair. The loop has been there since candy
+  was drawn (D141), and usually stayed under the limit. It counts with an index now: the game's things come
+  to 3,100 to 3,250 bytes a frame in the middle stretch of the donut's shift, where that run had 4,603, in
+  four runs out of four. The limits are as they were. No other loop of a frame makes an iterator for every
+  piece.

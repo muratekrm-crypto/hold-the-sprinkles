@@ -1403,8 +1403,9 @@ export class GameRenderer {
           }
         }
         if (mark[i] !== 0) continue;
-        for (const pop of all) {
-          if (inBlast(pop, cell)) {
+        // (counted, not "of": that would make an iterator for every piece in the air)
+        for (let k = 0; k < all.length; k++) {
+          if (inBlast(all[k], cell)) {
             mark[i] = 255;
             break;
           }
