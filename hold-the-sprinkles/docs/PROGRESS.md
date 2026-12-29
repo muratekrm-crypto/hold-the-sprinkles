@@ -18,7 +18,8 @@
 
 **Status: M7's exit was met on 2026-12-25: every requirement is done with evidence or cut with a reason,
 `npm run verify` is green from a clean clone, and `docs/FINAL_REPORT.md` went out. The stretch goals S-1 to
-S-4 (`docs/JOBS.md`) are built since (D558 to D566); a full verify with them in comes next.**
+S-4 (`docs/JOBS.md`) are built since (D558 to D566), and the bagel has natural colours, as the user asked
+(S-5, D567); a full verify with them in comes next.**
 
 **Working, with no usage limit since 2026-12-20 (D339): the next job starts as soon as one is
 finished, with no "continue" needed and no asking (D320, D339), two at a time where they keep to their own
@@ -1071,8 +1072,11 @@ the work does not wait for the answer.
   everything bagel, with or without the crew; its pictures are in `docs/screenshots/s4/`. All four stretch
   goals are built. The user has a demo of it since that day at 12:01 UTC, with three shift files to open; the
   kept save of schema 11 is made (from a1bcd786), and `npm run demo:saves` writes a finished shift too, from
-  which a bagel can be ordered. Next: a full verify with all four in, which turns OOS-021 to OOS-024 done
-  (D558).
+  which a bagel can be ordered.
+- S-5, the bagel in natural colours, is merged (2026-12-29; D567), as the user asked that day. Next: a full
+  verify with all of it in, which turns OOS-021 to OOS-024 done (D558). One was begun on 2026-12-25 on the
+  commit before and cut off when the machine was put to sleep, so it says nothing; it is started detached,
+  with something waking the machine all the time it runs (about three hours).
 - The order in `docs/JOBS.md`, two jobs at a time where their files differ (D340): the graphics pass the
   user asked for (D468). Merged: M7-20 (the diner as a real room and its light), M7-21 (the tools in the
   hand and the Pass), M7-28 (the ride down a tube), M7-22 (glaze, candy, shadows, the donut from afar),

@@ -9522,3 +9522,43 @@ Numbered, newest last. One or two sentences of reasoning each.
     every donut's player would pay for; the donut's models in other colours, for a ring of chilli is no star
     and a slice of garlic no curl; chilli rings of twelve triangles far away, which put zone 5 over the
     triangle budget (they have eight).
+- **D567. The bagel in natural colours (S-5, main session, 2026-12-29; OOS-024; replaces the colours of
+  D566).**
+  - *Why.* Asked what they thought of the bagel, the user wrote "Bagel'da değişsin" (let it change there),
+    and of four things offered chose one: "Renkleri doğal olsun", which promised cream cheeses near white,
+    in pale tones, and sesame, poppy, onion and garlic in their own colours. The crust, the Turkish words
+    and the play were offered beside it and not chosen, so nothing of them is changed; nor is anything of
+    the donut.
+  - *What.* Ten cheeses that exist: plain, blue, smoked salmon, blueberry, herb, truffle, roasted nut,
+    butter, cream and pistachio. Over the whole plate they are 32 from white on average, where they were 74
+    (CIE76), and half as full of colour. Every kind of piece has the colours of what it is. Green and purple
+    sesame, which no bagel has, became ivory and brown, in both languages. Gold leaf lies on a pale ground
+    now and has colours of its own for it; the keys, by which orders and saves go, are the donut's.
+  - *How they were found.* Which cheese lies where was dealt out by hand; the rest is a search within the
+    margins of `tests/rules/look.test.ts`, which are the donut's and are unchanged. The brief wants zones
+    told apart by the frosting's colour, so two cheeses stand 20 apart, and ten that do cannot all be near
+    white: the palest set there is lies 22 to 24 from it on average. Left to itself the search takes that
+    one, with mint and lilac on the largest zones, and the plate looks like an Easter egg. So the warm
+    cheeses lie on zones 7 to 9, and pistachio under the gold leaf, where the three golds keep their
+    colours.
+  - *Tried and rejected:* truffle under the gold leaf (the gold turns green) and blue cheese under it (white
+    gold turns to peach); salmon on zone 6 (a red ring round the Pass) and rose on zone 2 (the donut's
+    pink); sets with one or two cheeses in full colour.
+  - *The colour-blind palette* was found anew, with a weight on how far a piece stands from its cheese: a
+    pale ground leaves less room. Thirteen of its 39 colours come within 20 of their cheese for one kind of
+    colour blindness or another (the donut's: two), none within 12, and are told from it by their pattern.
+    Five pairs of a zone's pieces are told apart by their pattern alone; there were seven.
+  - *Two far models put right,* which had been right on a dark ground only (`tests/e2e/field.spec.ts`, every
+    level of detail as light as close by). Gold leaf's farthest shows a little less of the ground than the
+    folded leaf does. On a dark glaze that makes up for what its five faces lack in light, on a pale cheese
+    it adds to it: 3.0 L* too dark at 4 to 8 m. On a pale ground its faces are a tenth lighter now
+    (`LEAF_ON_PALE` in `src/render/shapes.ts`; 1.8 at most), and that model is the one the bagel no longer
+    shares with the donut. The faces of the farthest chilli ring lean less (looking back it was 2.5 L*
+    too light, now 1.7).
+  - *A test put right.* "Sprinkles are drawn where the rules have them" knows a piece by the nearest colour
+    of its kind, and took the light along a seed's back for ivory sesame: 85% of its pixels right, where
+    more than 90% must be. Of a near piece that lies alone it now asks the strip 4 to 12 mm inside the
+    outline, where that light does not lie. It sees more so: with the pieces 1 cm beside their places, 76 to
+    85% of the strip is right, and 79 to 90% was of the whole piece. The limits are as they were.
+  - *Held by* the tests named in D566 and by its twelve pictures in `docs/screenshots/s4/`, taken anew and
+    looked at.

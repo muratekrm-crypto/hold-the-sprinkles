@@ -599,7 +599,7 @@ export function buildSprinkleGeometry(tp: ToppingDef, lod: number, which = 0): B
   // (these come with nothing under the ground, and with the tones of each level's own faces)
   if (BAGEL_SHAPES.has(tp.shape)) return lod === 0 ? sprinkleModel(tp, 0, which) : fitOutline(sprinkleModel(tp, lod, which), ownOutline(tp, which), true);
   if (lod === 0 || (lod === 1 && tp.shape === 'leaf')) return aboveTheGlaze(sprinkleModel(tp, 0));
-  if (tp.shape === 'leaf') return leafFromAfar(fitOutline(sprinkleModel(tp, lod), outlineOf(tp)), sprinkleModel(tp, 0));
+  if (tp.shape === 'leaf') return leafFromAfar(fitOutline(sprinkleModel(tp, lod), outlineOf(tp)), sprinkleModel(tp, 0), groundOf(tp));
   return shadeLike(fitOutline(sprinkleModel(tp, lod), outlineOf(tp)), sprinkleModel(tp, 0));
 }
 
@@ -762,11 +762,17 @@ function shadeLike(geo: BufferGeometry, model: BufferGeometry): BufferGeometry {
  */
 const LEAF_FACES = [3, 8, 0, 14, 15] as const;
 const LEAF_HIGHER = 1.15;
-function leafFromAfar(geo: BufferGeometry, model: BufferGeometry): BufferGeometry {
+/**
+ * What the five still lack in light, a dark glaze makes up for: they show a little less of it than the folded leaf does. On a pale ground
+ * (the second order's cheese) that tells the other way, and the faces are this much lighter (TONE).
+ */
+const LEAF_ON_PALE = 1.1;
+function leafFromAfar(geo: BufferGeometry, model: BufferGeometry, ground: readonly number[]): BufferGeometry {
   const p = geo.getAttribute('position').array as Float32Array;
   const n = geo.getAttribute('normal').array as Float32Array;
   const m = model.getAttribute('normal').array as Float32Array;
   LEAF_FACES.forEach((f, i) => n.set(m.subarray(f * 9, f * 9 + 9), i * 9));
+  if (ground[1] > 0.2) for (let i = 0; i < n.length; i++) n[i] *= LEAF_ON_PALE;
   for (let i = 2; i < p.length; i += 3) p[i] *= LEAF_HIGHER;
   return geo;
 }

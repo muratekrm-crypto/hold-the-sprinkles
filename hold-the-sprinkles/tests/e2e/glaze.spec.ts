@@ -500,7 +500,9 @@ for (const [plate, called, zones] of [[0, '', [3, 1]], [1, ', the second order',
     // Seen from nearly above, 4 mm inside the outlines and clear of any other: where one piece lies, and where two of different colours and
     // layers overlap. (Not every pixel can be right: a near piece is up to a tenth longer or shorter than the outline, and has a highlight.
     // Drawn 3 cm off, as sprinkles were once, and cutting through each other, all these shares were between 0.37 and 0.75.)
-    const one = { n: 0, right: [0, 0] };
+    // Of a near piece that lies alone the strip along its outline is asked, to 12 mm in: the light on its back, which is as pale as the
+    // second order's ivory sesame, lies further in, and the strip is the first to show a piece that is off (1 cm: 0.76 to 0.85).
+    const one = { n: [0, 0], right: [0, 0] };
     const two = { n: 0, right: [0, 0], same: 0 };
     for (let y = Math.round(H * 0.25); y < H * 0.85; y++)
       for (let x = Math.round(W * 0.12); x < HAND_X * 0.9; x++) {
@@ -509,8 +511,9 @@ for (const [plate, called, zones] of [[0, '', [3, 1]], [1, ', the second order',
         const over = overAt(tp, insideIt, g.cx, g.cy, cells);
         const i = (y * W + x) * 4;
         if (over.length === 1 && over[0].inside > 0.004) {
-          one.n++;
           pictures.forEach((f, k) => {
+            if (k === 0 && over[0].inside > 0.012) return;
+            one.n[k]++;
             if (colours.every((_, c) => c === over[0].variant || far(f.rgba, i, over[0].variant) < far(f.rgba, i, c))) one.right[k]++;
           });
         }
@@ -523,9 +526,9 @@ for (const [plate, called, zones] of [[0, '', [3, 1]], [1, ', the second order',
         if (near === painted) two.same++;
       }
     const pc = (k: number, n: number): string => `${((100 * k) / n).toFixed(1)}%`;
-    console.log(`zone ${zone}: where one sprinkle lies its colour is seen in ${pc(one.right[0], one.n)} near and ${pc(one.right[1], one.n)} painted (${one.n} pixels); where two overlap the higher one in ${pc(two.right[0], two.n)} and ${pc(two.right[1], two.n)}, the same one in both in ${pc(two.same, two.n)} (${two.n} pixels)`);
-    expect.soft(one.right[0] / one.n, `zone ${zone}, near: a sprinkle drawn where the rules have it`).toBeGreaterThan(0.9);
-    expect.soft(one.right[1] / one.n, `zone ${zone}, painted: a sprinkle drawn where the rules have it`).toBeGreaterThan(0.97);
+    console.log(`zone ${zone}: where one sprinkle lies its colour is seen in ${pc(one.right[0], one.n[0])} near and ${pc(one.right[1], one.n[1])} painted (${one.n[0]} and ${one.n[1]} pixels); where two overlap the higher one in ${pc(two.right[0], two.n)} and ${pc(two.right[1], two.n)}, the same one in both in ${pc(two.same, two.n)} (${two.n} pixels)`);
+    expect.soft(one.right[0] / one.n[0], `zone ${zone}, near: a sprinkle drawn where the rules have it`).toBeGreaterThan(0.9);
+    expect.soft(one.right[1] / one.n[1], `zone ${zone}, painted: a sprinkle drawn where the rules have it`).toBeGreaterThan(0.97);
     expect.soft(two.right[0] / two.n, `zone ${zone}, near: the piece of the higher layer on top`).toBeGreaterThan(0.9);
     expect.soft(two.right[1] / two.n, `zone ${zone}, painted: the piece of the higher layer on top`).toBeGreaterThan(0.85);
     expect.soft(two.same / two.n, `zone ${zone}: the same piece on top near and painted`).toBeGreaterThan(0.85);

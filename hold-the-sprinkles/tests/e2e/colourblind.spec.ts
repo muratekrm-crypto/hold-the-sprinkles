@@ -182,7 +182,7 @@ async function ringPixels(page: Page): Promise<{ black: number; yellow: number }
 for (const [zone, frosting, plate] of [
   [7, 'the palest frosting (the Crunch)', 0],
   [10, 'the darkest frosting (the Gilded End)', 0],
-  [4, "the second order's yellowest cheese", 1],
+  [8, "the second order's yellowest cheese", 1],
 ] as const) {
   test(`the high-contrast reticle is a yellow ring outlined in black, wider than the plain one, on ${frosting}`, async ({ page }) => {
     await stage(page, zone, plate);

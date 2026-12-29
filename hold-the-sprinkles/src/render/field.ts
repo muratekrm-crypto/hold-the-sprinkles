@@ -586,7 +586,7 @@ export function makeToppingAssets(shared: Record<string, IUniform>, hdr: boolean
   return assets;
 }
 
-/** The same for another plate's kinds. What it has in common with the donut (popping candy, and the models of gold leaf) it shares with it. */
+/** The same for another plate's kinds. What it has in common with the donut (popping candy, and the closer models of gold leaf) it shares with it. */
 export function makePlateAssets(toppings: readonly ToppingDef[], shared: Record<string, IUniform>, hdr: boolean, donut: readonly ToppingAssets[]): ToppingAssets[] {
   const assets = toppings.map((tp, i) => toppingAssets(tp, shared, hdr, tp.shape === TOPPINGS[i].shape ? donut[i] : undefined));
   assets.push(donut[CANDY_ASSET]);
@@ -634,10 +634,10 @@ export function ownDefines(a: ToppingAssets): Record<string, number> {
   return out;
 }
 
-/** One topping's; `like`: with the models of that one. */
+/** One topping's; `like`: with the models of that one, but for the farthest, which goes by the ground it lies on (shapes.ts, leafFromAfar). */
 function toppingAssets(tp: ToppingDef, shared: Record<string, IUniform>, hdr: boolean, like?: ToppingAssets): ToppingAssets {
-  const lods: BufferGeometry[] = like ? like.lods : [];
-  if (!like) for (let l = 0; l < LOD_COUNT; l++) lods.push(inOne(tp, (i) => buildSprinkleGeometry(tp, l, i)));
+  const lods: BufferGeometry[] = [];
+  for (let l = 0; l < LOD_COUNT; l++) lods.push(like && l < LOD_COUNT - 1 ? like.lods[l] : inOne(tp, (i) => buildSprinkleGeometry(tp, l, i)));
   const vars: Vector3[] = [];
   const pats: number[] = [];
   for (let i = 0; i < 6; i++) {

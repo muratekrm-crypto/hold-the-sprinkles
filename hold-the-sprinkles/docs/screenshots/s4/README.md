@@ -1,12 +1,12 @@
-# The second order's look (job S-4b)
+# The second order's look (jobs S-4b and S-5)
 
-The test build at High, 1280 × 800, on 2026-12-25, drawn in software (SwiftShader), with the second order put on screen by the
-test hook `h.plate(1)`. The words are still the donut's (job S-4a writes the others). Each one was opened and looked at.
+The test build at High, 1280 × 800, on 2026-12-29, drawn in software (SwiftShader), with the second order put on screen by the
+test hook `h.plate(1)`, in the natural colours of job S-5 (D567). Each one was opened and looked at.
 
 | File | Moment | Looked for |
 |---|---|---|
 | `pass.jpg` | The first minute at the Pass | Toasted crust with its blisters under the counter's things, cream cheese and mixed seeds round it, the zones across the hole told apart |
-| `zones.jpg` | The ten zones, untouched, from one to ten | Ten cheeses and ten kinds that nobody takes for another, each piece as long as the one it stands for |
+| `zones.jpg` | The ten zones, untouched, from one to ten | Ten pale cheeses and ten kinds in their own colours that nobody takes for another, each piece as long as the one it stands for |
 | `two-hours.jpg` | The shift of 2 h, Crumb Vac in hand | Cleaned crust better to look at than what covers it; the cheese ends in a thick, soft edge |
 | `glazier.jpg` | The shift of 3 h, on the Glazier in zone 8 | Edges of the work, two crusts side by side, one zone's cleaned ground told from the next |
 | `dusk-zone9.jpg` | Zone 9 in the evening's light, zone 10 behind it | Salt's four colours still apart, no shimmer afar |

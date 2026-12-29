@@ -549,6 +549,9 @@ IDs say where a job belongs: `M5` the M5 exit, `LG` the late-game bands (D190), 
 - **S-4** (stretch) The second order: "one everything bagel, hold everything". In two jobs on files of their
   own (D340), after a groundwork commit (D564): **S-4a** its words, how it is ordered and saved, its screens
   and its ending; **S-4b** its look. *Ran 2026-12-25, merged* (D564 to D566).
+- **S-5** (tier 3) The bagel in natural colours, as the user asked on 2026-12-29: pale cream cheeses, and
+  sesame, poppy, onion and garlic in their own colours; its crust, its words and the play stay as they are.
+  *Ran 2026-12-29 in the main session*, since the groundwork for handing it over was most of the job (D567).
 - **LG-9** The last late-game band, and room (D249): the best-payback policy's longest gap on seed 22
   under 4 minutes (4:10 now) with every other band still met under D237; room on the tightest edges
   (seed 33's share at 4:00, finds pace on house and seed 33, the best gaps of house, 33 and 44); the

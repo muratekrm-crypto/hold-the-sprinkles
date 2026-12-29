@@ -183,7 +183,7 @@ function chilliRing(out: Corners, L: number, T: number, lod: number, whole: bool
     const [low, high, tone] = [1.22 * R, 0.8 * R, 1.06];
     const corner = (r: number, z: number, k: number, of: number, from: number): { p: number[]; n: number[] } => {
       const a = from + (k / of) * Math.PI * 2;
-      return { p: [Math.cos(a) * r, Math.sin(a) * r * 0.93, z], n: scaled([Math.cos(a) * T * 1.25, Math.sin(a) * T * 1.25, low - high], tone) };
+      return { p: [Math.cos(a) * r, Math.sin(a) * r * 0.93, z], n: scaled([Math.cos(a) * T, Math.sin(a) * T, low - high], tone) };
     };
     const o = [0, 1, 2, 3, 4].map((k) => corner(low, 0, k, 5, 0));
     const i = [0, 1, 2].map((k) => corner(high, T * 1.25, k, 3, Math.PI / 5));

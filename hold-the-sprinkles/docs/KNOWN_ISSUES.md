@@ -128,9 +128,10 @@ fine for now; finish it, and we change them later if need be). Everything below 
   far end of the strip a gust clears cannot be seen while it blows (D215).
 - **At 150% text the reticle's hole is wider than the see-through part of the driver** in front of it, 8 pixels
   against 6.5 in radius on a screen 800 pixels high (D285, D511).
-- **Nine pairs of the donut's sprinkles, in zones 1, 3, 5 and 6, and seven of the bagel's, there and in zone
-  9, are told apart by their pattern, not their colour**, for one kind of colour blindness or another, in the
-  colour-blind palette (D297, D566).
+- **Nine pairs of the donut's sprinkles, in zones 1, 3, 5 and 6, and five of the bagel's, in zones 1, 3 and 5,
+  are told apart by their pattern, not their colour**, for one kind of colour blindness or another, in the
+  colour-blind palette. So are two of the donut's pieces and thirteen of the bagel's from the frosting or
+  cheese they lie on (D297, D567).
 - **The pieces' shadows are not true to the lamp**: longer than real ones where it hangs overhead, shorter where
   it stands low (D504).
 - **Pieces past the 4,096th taken off in one frame vanish without an effect** (D401). Never reached at four hours
