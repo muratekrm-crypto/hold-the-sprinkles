@@ -9571,3 +9571,24 @@ Numbered, newest last. One or two sentences of reasoning each.
   to 3,100 to 3,250 bytes a frame in the middle stretch of the donut's shift, where that run had 4,603, in
   four runs out of four. The limits are as they were. No other loop of a frame makes an iterator for every
   piece.
+- **D569. In the matrix no photograph on a menu may be missing or empty; some of the bagel's were (main
+  session, 2026-12-29; VER-037, DEL-012).** Seen in the contact sheets of the full verify, which had passed.
+  In the bagel's cells the Supply Locker had an empty frame beside Forgiving Tips and Multi-Pluck, and the
+  Handbook one beside "The job", at every size in every language.
+  - *The game is right.* In a page that paints, the 18 photographs that show pieces are taken again when
+    another plate is served (D566), as `tests/e2e/photos.spec.ts` holds; the two screens were looked at
+    there, in Turkish, and have them all.
+  - *The test was wrong.* The matrix's pages paint only what is looked at (`tests/e2e/paint.ts`, D472). It
+    took the photographs first, painted, and served the bagel after; the game then took the 18 again by
+    itself, in frames that were not painted. A photograph out of such a frame is empty and decodes like any
+    other, so no check saw it.
+  - *Now* `photograph` and `photographAgain` (`tests/e2e/layoutkit.ts`) take them painted, once the plate is
+    served and after each later change of it, and every cell asks `blankPhotographs` too: none missing and
+    none empty, of those in view. Of the old staging it finds 54 in 36 cells. Of the new it finds none: the
+    matrix's 42 tests passed with it, all 1,350 cells, in 19.6 minutes.
+  - *A prompt that did not belong.* The click-to-resume prompt stood over `bagel-late` in all but the first
+    language and size: closing a screen asks for the pointer back, which the headless browser refuses a
+    moment later. The bagel's cells wait for it and put it away, as the donut's do.
+  - *The full verify stands.* Nothing of the game has changed, only three files of its tests. The bagel's
+    108 cells in play were taken again, and the kept pictures and sheets made of them and of the run's other
+    1,242.

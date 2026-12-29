@@ -12,7 +12,8 @@
 // afresh in every frame, and the few pictures the game draws for itself and keeps (the room, table 7, the shadows on the glaze),
 // which the renderer's repaint draws again: a new one belongs there too; and all that lasts from frame to frame (textures,
 // buffers, whatever is eased by drawn time) is kept by calls that are still made. paint.spec.ts holds the two together, pixel
-// for pixel.
+// for pixel. Not among them are the menus' photographs, each drawn once and read back at once: in a frame that is not painted
+// they come out empty, so a page that shows them has them taken with layoutkit.ts (photograph, photographAgain; D569).
 
 import type { BrowserContext, Locator, Page } from '@playwright/test';
 

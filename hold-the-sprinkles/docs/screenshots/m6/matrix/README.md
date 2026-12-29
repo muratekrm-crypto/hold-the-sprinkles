@@ -3,35 +3,33 @@
 Made by `npx playwright test tests/e2e/matrix.spec.ts` (test build, software rendering, the stub pad of
 `tests/e2e/pad.ts`), which writes every cell to `artifacts/matrix/<size>/<lang>-<device>/<cell>.jpg` (JPEG quality
 80) with a report of what the checks found in each; the contact sheets are made from those by
-`node tools/matrix-sheets.ts --width 300 --quality 62`. First kept on 2026-12-21; taken anew from the finished game by
-the final `npm run verify` on 2026-12-25 (job M7-6), and looked at that day (the full-size ones several to a page, the
-sheets whole). The display's cells were taken once more the same day and the sheets made again with them (D559: before,
-a purchase's line and the fork's gauge were missing from some).
+`node tools/matrix-sheets.ts --width 300 --quality 62`. First kept on 2026-12-21; taken anew by the full `npm run
+verify` of 2026-12-29, with the trial shift, the photo mode and the everything bagel in it (jobs S-1, S-3, S-4 and
+S-5), and looked at that day: the sheets whole, and several to a page the 36 full-size pictures that are new and the
+32 that differ from those of 2026-12-25, which had all been looked at, by more than a few pixels. The bagel's 108
+cells in play were taken once more the same day and the sheets made again with them (D569: before, some of the menus'
+photographs were empty in them, by the test's own doing).
 
 The matrix: 6 sizes (1280 x 720, 1280 x 800, 1366 x 768, 1920 x 1080, 2560 x 1440, 3440 x 1440) x 3 languages
-(English, Turkish, the pseudo-locale 40% longer) x 53 pictures = 954 cells. The 53 per size and language are 32 with
-the keyboard and mouse (every cell in `tests/e2e/matrixcells.ts`) and 21 again with the pad in use (the title's and
-play's cells: their prompts, footers and focus ring). Every cell passed every check: no text under the size floor,
-nothing cut off or overflowing, nothing off the window, no two controls meeting, the heads-up display's pieces
-apart and the twelve that give way to nothing all up (the HUD cells), and the focus in view (the pad cells).
-`tests/content/matrixcells.test.ts` holds the list against the code: a screen, interface class, overlay, settings tab or
-fixture added later and not in the list fails.
+(English, Turkish, the pseudo-locale 40% longer) x 75 pictures = 1,350 cells. The 75 per size and language are 46 with
+the keyboard and mouse (every cell in `tests/e2e/matrixcells.ts`) and 29 again with the pad in use (the title's,
+play's, photo mode's and the trial shift's cells and the bagel's three on the title: their prompts, footers and focus
+ring). Every cell passed every check: no text under the size floor, nothing cut off or overflowing, nothing off the
+window, no two controls meeting, the heads-up display's pieces apart and the twelve that give way to nothing all up
+(the HUD cells), the focus in view (the pad cells), and on the menus no photograph missing or empty.
+`tests/content/matrixcells.test.ts` holds the list against the code: a screen, interface class, overlay, settings tab
+or fixture added later and not in the list fails.
 
-Added since: the trial shift's three cells (`trial-title`, `trial-over`, `trial-over-unsaved`; job S-1, D560), with the
-keyboard and with the pad, so 59 pictures per size and language, 1,062 in all. The 108 new ones were taken on 2026-12-25
-and passed every check. `docs/screenshots/s1/` shows the same screens; the sheets here take them in when the matrix is next
-made as a whole.
-
-What is kept here (24 MB, 113 files): the whole matrix as 18 contact sheets, one per size and language; every cell
-full size at 1280 x 800 in English and Turkish with the keyboard and mouse and in English with the pad; the
-heads-up display at its fullest at the five other sizes. The rest (the pseudo-locale and the other sizes full size,
-201 MB) is made again by the spec.
+What is kept here (31 MB, 149 files): the whole matrix as 18 contact sheets, one per size and language; every cell
+full size at 1280 x 800 in English and Turkish with the keyboard and mouse and in English with the pad; the heads-up
+display at its fullest at the five other sizes. The rest (the pseudo-locale and the other sizes full size, 278 MB) is
+made again by the spec.
 
 ## Contact sheets (`sheets/`)
 
 | File | What | Looked for / saw |
 | --- | --- | --- |
-| `sheets/<W>x<H>-en.jpg` (6) | Every English cell at that size, labelled, the pad's beside the keyboard's | Each screen whole, nothing over the HUD that should not be; the title "53 pictures, every one checked clean" |
+| `sheets/<W>x<H>-en.jpg` (6) | Every English cell at that size, labelled, the pad's beside the keyboard's | Each screen whole, nothing over the HUD that should not be; the title "75 pictures, every one checked clean" |
 | `sheets/<W>x<H>-tr.jpg` (6) | The same in Turkish | The Turkish words in every screen (SADE OLSUN, MALZEME DOLABI, KAYIP EŞYA...), the dotted capitals; nothing cut |
 | `sheets/<W>x<H>-pseudo.jpg` (6) | The same in the pseudo-locale (every string 40% longer, accented) | The screens reflow or scroll for the longer words; the world's lettering is in the pseudo-locale too (signs, chalkboard): judged by eye only, see below |
 
@@ -41,7 +39,7 @@ them; seen on every sheet.
 ## Every cell at 1280 x 800 (`1280x800/en-kbm/`, `1280x800/tr-kbm/`, `1280x800/en-pad/`)
 
 The play cells are two hours into the reference shift (the `2h` fixture), at the Pass. Each row is one cell; the
-pad picture exists for the title and play cells.
+pad picture exists for the title, play, photo mode and trial cells and for the bagel's three on the title.
 
 | Cell | Moment | Looked for / saw |
 | --- | --- | --- |
@@ -69,6 +67,10 @@ pad picture exists for the title and play cells.
 | `hud`, `hud-banner` | The display at its fullest, four hours in (`tests/e2e/layoutkit.ts` fullHud), with a milestone's banner | Every piece apart: the three tickets, the counter, the hint, the wages with the next decoration, the plaque card, the find, the sales slip, the tool card with a purchase's line over it, the fork's gauge over the prompt, the shift clock |
 | `fx-5min` ... `fx-last` | The seven fixtures as they leave the display and the world | The HUD of each stage (pouch, hopper, crew rows, the flies' row) whole; the counter's leading zeros at the end |
 | `ending`, `ending-credits` | The ending's receipt after the bell, and rolled to its foot | SPRINKLES HELD stamped, the sprinkle lines adding to 31,415,926; the credits and the two buttons |
+| `photo`, `photo-glazier` | Photo mode three hours in: on foot; at the Glazier's wheel, the border on and a picture just taken | The display away, the bar at the foot whole with its keys, the line over it; the border in the game's own type |
+| `trial-title`, `trial-over`, `trial-over-unsaved` | The trial shift (`npm run build:trial`): its title, its last card, and the card when the disk is full | The line on the sign that says what it is; "Shift's over" with the shift's numbers, Export and Back to the title |
+| `bagel-title`, `bagel-order`, `bagel-crew` | The way to the second order: a finished donut and a bagel on the time cards, then the two questions | "Donut" and "Bagel" on the cards, a bagel behind the menu; three buttons in one row in each question |
+| `bagel-early`, `bagel-late`, `bagel-map`, `bagel-catalog`, `bagel-handbook`, `bagel-ending` | The bagel five minutes in and three hours in, its map, the Supply Locker, the Handbook's page of the job, the ending's receipt | The bagel's own words on every sign, card and order; EVERYTHING HELD stamped at the end |
 
 ## The heads-up display at every size (`hud/`)
 

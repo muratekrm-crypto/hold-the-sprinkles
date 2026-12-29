@@ -1,8 +1,9 @@
 # Jobs left, by difficulty
 
-Every job still to do before the game is finished, from the user's request of 2026-12-15. Each job has
-a tier from 1 (very easy) to 5 (very hard), and each tier runs on its own subagent setting, chosen by the
-user:
+None is left: every job below has been done, the last on 2026-12-29 (the first ones carry no mark of it;
+`docs/PROGRESS.md` has them). The list began as every job still to do before the game was finished, from the
+user's request of 2026-12-15, and stays as the record of them. Each job has a tier from 1 (very easy) to 5
+(very hard), and each tier ran on its own subagent setting, chosen by the user:
 
 | Tier | Meaning | Subagent setting |
 |---|---|---|
@@ -678,4 +679,5 @@ IDs say where a job belongs: `M5` the M5 exit, `LG` the late-game bands (D190), 
    with the findings of both fixed; *merged 2026-12-24*); last M7-6 (`npm ci && npm run verify` from a clean
    clone, and the final report; *done 2026-12-25*). M7-2, M7-9, M7-3, M7-7 and M7-4a ran before the M6 exit
    (D391).
-5. Stretch goals S-1 to S-4, in this order, now that every check passes (D558).
+5. Stretch goals S-1 to S-4, in this order, once every check had passed (D558); *done 2026-12-25*. Then S-5,
+   as the user asked, and a full verify with all of it in.

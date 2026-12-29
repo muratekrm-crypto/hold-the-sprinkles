@@ -16,14 +16,18 @@
 - The image viewer in this environment can show an earlier copy of a file already opened under the
   same path: copy a retaken screenshot to a new name before judging it (checked 2026-12-10).
 
-**Status: M7's exit was met on 2026-12-25: every requirement is done with evidence or cut with a reason,
-`npm run verify` is green from a clean clone, and `docs/FINAL_REPORT.md` went out. The stretch goals S-1 to
-S-4 (`docs/JOBS.md`) are built since (D558 to D566), and the bagel has natural colours, as the user asked
-(S-5, D567); a full verify with them in comes next.**
+**Status: finished on 2026-12-29, and stopped there, because no job is left. Everything in the brief is
+built, its four stretch goals too (S-1 to S-4, D558 to D566), and what the user has asked for since (S-5,
+D567). Of its 661 requirements 660 are done with evidence and one is cut with its reason (MS-003). `npm run
+verify` is green from a clean clone with all of it in (5c6b7c45, 15 of 15 steps). `docs/FINAL_REPORT.md`
+says what there is.**
 
-**Working, with no usage limit since 2026-12-20 (D339): the next job starts as soon as one is
+**What starts work again is the user's word:** an answer to something they were asked
+(`docs/KNOWN_ISSUES.md`, section 2, "Asked, and not answered yet"), a fault they report, or a new wish.
+
+**When there is work, there is no usage limit since 2026-12-20 (D339): the next job starts as soon as one is
 finished, with no "continue" needed and no asking (D320, D339), two at a time where they keep to their own
-files (D340).** Every job left is in `docs/JOBS.md`, by tier, each run as a subagent in its own worktree and
+files (D340).** Every job is in `docs/JOBS.md`, by tier, each run as a subagent in its own worktree and
 squash-merged after review. A demo goes to the user after every tier 4 or 5 job and at each milestone exit;
 the work does not wait for the answer.
 - Merged so far (2026-12-16): M5-1 and M5-2 (D195), M5-12 (D196), M5-4 (D197), M5-8 (D198; payback.start
@@ -1040,7 +1044,7 @@ the work does not wait for the answer.
   while any row is still planned), VER-021 (text length limits for every table, not only the catalog and
   tickets), TECH-003 (the licence list it names, `docs/CREDITS.md`, does not exist yet: M7).
 
-## Current milestone: the stretch goals (M7 Hardening ran from 2026-12-22 to 2026-12-25)
+## Current milestone: none; all are met (M7 Hardening ran from 2026-12-22 to 2026-12-25, the stretch goals after it)
 
 (M6 is done, exit met 2026-12-22, D440; its notes follow M5's below.)
 
@@ -1073,10 +1077,16 @@ the work does not wait for the answer.
   goals are built. The user has a demo of it since that day at 12:01 UTC, with three shift files to open; the
   kept save of schema 11 is made (from a1bcd786), and `npm run demo:saves` writes a finished shift too, from
   which a bagel can be ordered.
-- S-5, the bagel in natural colours, is merged (2026-12-29; D567), as the user asked that day. Next: a full
-  verify with all of it in, which turns OOS-021 to OOS-024 done (D558). One was begun on 2026-12-25 on the
-  commit before and cut off when the machine was put to sleep, so it says nothing; it is started detached,
-  with something waking the machine all the time it runs (about three hours).
+- S-5, the bagel in natural colours, is merged (2026-12-29; D567), as the user asked that day.
+- **The full verify with all of it in**, 2026-12-29, done at 16:07 UTC (main session): 5c6b7c45 cloned
+  afresh, `npm ci` and `npm run verify` with nothing beside it: PASS, 15/15 steps, 11,086 s
+  (`docs/VERIFY_REPORT.txt`). Of its 667 browser tests 650 passed, 17 are skipped by design and none failed;
+  the 8 timed ones passed after them, alone. The desktop window's smoke test passed on the same commit, 16
+  of 16 steps in 99 s. So OOS-021 to OOS-024 are done (D558). The kept screenshot matrix is this run's, with
+  the trial shift, the photo mode and the bagel in it; the bagel's cells in play were taken again that day,
+  for the test had left some of the menus' photographs empty in them, which no check saw and one does now
+  (D569). (One begun on 2026-12-25 was cut off when the machine was put to sleep. A run of three hours is
+  started detached, with something waking the machine all the while.)
 - The order in `docs/JOBS.md`, two jobs at a time where their files differ (D340): the graphics pass the
   user asked for (D468). Merged: M7-20 (the diner as a real room and its light), M7-21 (the tools in the
   hand and the Pass), M7-28 (the ride down a tube), M7-22 (glaze, candy, shadows, the donut from afar),

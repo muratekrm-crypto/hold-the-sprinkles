@@ -53,22 +53,53 @@ export async function staged(page: Page, stage: string, opts: { lang?: Locale; t
  * clock stands still, until the page has them: in a `?test=1` page the booth waits to be asked. Each is a frame of the
  * world as well, so a small window takes them soonest. How many were asked for.
  */
-export async function photograph(page: Page, some?: string[]): Promise<number> {
+export const photograph = (page: Page, some?: string[]): Promise<number> => booth(page, { some });
+
+/**
+ * The same for what the booth has to do by itself: once another plate is served, the pictures that show pieces are taken
+ * again. To be called before the next frame is drawn where the page paints only what is looked at (paint.ts): a frame that
+ * is not painted takes an empty picture.
+ */
+export const photographAgain = (page: Page): Promise<number> => booth(page, null);
+
+async function booth(page: Page, ask: { some?: string[] } | null): Promise<number> {
   const unpainted = await page.evaluate(() => (window as Window & { __noPaint?: boolean }).__noPaint === true);
   if (unpainted) await painting(page, true);
-  const asked = await page.evaluate(async (some) => {
+  const taken = await page.evaluate(async (ask) => {
     const h = window.__hts!;
     h.freeze(true);
-    const n = h.photograph(some);
+    const n = ask ? h.photograph(ask.some) : h.photos().left;
     while (h.photos().left > 0) {
       h.draw();
       await new Promise((r) => setTimeout(r, 5));
     }
     return n;
-  }, some);
+  }, ask);
   if (unpainted) await painting(page, false);
-  return asked;
+  return taken;
 }
+
+/** The places for a photograph on the menus, as far as they are in view, that have none, or one with nothing in it. */
+export const blankPhotographs = (page: Page): Promise<string[]> =>
+  page.evaluate(async () => {
+    const found: string[] = [];
+    const g = new OffscreenCanvas(16, 16).getContext('2d', { willReadFrequently: true })!;
+    for (const place of document.querySelectorAll<HTMLElement>('.cat-pic, .hb-pic, .lf-pic')) {
+      const b = place.getBoundingClientRect();
+      if (!place.checkVisibility({ visibilityProperty: true }) || b.height === 0 || b.bottom <= 0 || b.top >= innerHeight) continue;
+      const near = place.parentElement!.querySelector('.cat-name, .hb-title, .lf-name')?.textContent ?? place.className;
+      const img = place.querySelector<HTMLImageElement>('img.photo');
+      if (!img) {
+        found.push(`no photograph: ${near}`);
+        continue;
+      }
+      await img.decode();
+      g.clearRect(0, 0, 16, 16);
+      g.drawImage(img, 0, 0, 16, 16);
+      if (!g.getImageData(0, 0, 16, 16).data.some((x, i) => i % 4 === 3 && x > 0)) found.push(`an empty photograph: ${near}`);
+    }
+    return found;
+  });
 
 /** Let the page settle: a frame drawn, transitions shown where they were going. */
 export async function settle(page: Page): Promise<void> {

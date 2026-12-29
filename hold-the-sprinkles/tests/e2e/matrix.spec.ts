@@ -7,10 +7,10 @@
 // pseudo-locale, and again with the gamepad in use where the cell says so (its prompts, footers and focus ring are
 // drawn for the device used last, D375). In each: the layout check (fixtures.ts layoutProblems: text past its box,
 // text off-screen, text under 12 px, two controls that meet), the text sizes (body text 16 px, D347), the display's
-// own check where it is up at its fullest (hudLook: pieces that meet, past the edge, over the middle), and with the
-// pad the focus in view. Every cell must come out clean. Each picture is written to artifacts/matrix/<size>/<lang>-
-// <device>/<cell>.jpg, and what each test took and found to artifacts/matrix/report/ (tools/matrix-sheets.ts makes
-// the contact sheets of docs/screenshots/m6/matrix/ from them).
+// own check where it is up at its fullest (hudLook: pieces that meet, past the edge, over the middle), with the
+// pad the focus in view, and on the menus no photograph missing or empty (D569). Every cell must come out clean. Each
+// picture is written to artifacts/matrix/<size>/<lang>-<device>/<cell>.jpg, and what each test took and found to
+// artifacts/matrix/report/ (tools/matrix-sheets.ts makes the contact sheets of docs/screenshots/m6/matrix/ from them).
 //
 // The world is drawn once for each picture that needs it (a new size, language or staging): the screens are cards
 // over it, and the frames between are run without drawing. The lettering drawn in the world (signs, checks, the
@@ -23,7 +23,7 @@ import { ENDING_SHOW } from '../../src/content/ending.ts';
 import { PLATE_BAGEL } from '../../src/content/plates.ts';
 import { R_MAJOR, R_TUBE } from '../../src/sim/geom.ts';
 import { expect, fullDisk, layoutProblems, test, windowAt } from './fixtures.ts';
-import { ALWAYS_UP, AT_THE_PASS, FULLEST, LATE, MATRIX, SCREENS, focusInView, fullHud, hudLook, hudWords, smallText, staged } from './layoutkit.ts';
+import { ALWAYS_UP, AT_THE_PASS, FULLEST, LATE, MATRIX, SCREENS, blankPhotographs, focusInView, fullHud, hudLook, hudWords, photograph, photographAgain, smallText, staged } from './layoutkit.ts';
 import { CELLS, FIXTURE_CELLS, MATRIX_LANGS, type Cell, type MatrixLang } from './matrixcells.ts';
 import { AXIS, PAD, plugInPad } from './pad.ts';
 import { LAST_ONE, PLUCK } from './stage.ts';
@@ -122,6 +122,7 @@ class Matrix {
       if (missing.length > 0) problems.push(`not up: ${missing.join(', ')}`);
     }
     if (device === 'pad') problems.push(...(await focusInView(page)));
+    problems.push(...(await blankPhotographs(page)));
     const dir = `${OUT}/${size}/${lang}-${device}`;
     mkdirSync(dir, { recursive: true });
     const file = `${dir}/${name}.jpg`;
@@ -457,7 +458,15 @@ async function bagelCells(m: Matrix, names: readonly [name: string, open: string
     for (const lang of MATRIX_LANGS) {
       await setLang(page, lang);
       for (const [i, [name, open]] of names.entries()) {
-        await page.evaluate((code) => new Function('h', code)(window.__hts!), `h.screen(null); h.overlay('none'); ${open}`);
+        // (closing a screen puts the click-to-resume prompt up a moment later, as in playCells: it is no part of these)
+        const closed = await page.evaluate(() => {
+          const h = window.__hts!;
+          const up = h.openScreen() !== null;
+          h.screen(null);
+          return up;
+        });
+        if (closed) await page.waitForFunction(() => (window.__hts!.state() as unknown as { overlay: string }).overlay === 'prompt');
+        await page.evaluate((code) => new Function('h', code)(window.__hts!), `h.overlay('none'); ${open}`);
         await frames(page, 0.5);
         // (the screens are cards over the world as it was drawn for the first of them)
         if (i === 0) await draw(page);
@@ -656,12 +665,16 @@ test.describe('the screenshot matrix: every screen and every fixture moment, at 
   test('the second order in play and its receipt at every size', async ({ page }) => {
     test.setTimeout(1_800_000);
     const serve = `h.plate(${PLATE_BAGEL}); h.overlay('none');`;
-    // the menus' photographs first, in a small window, as in play
-    await page.setViewportSize({ width: 480, height: 300 });
-    await staged(page, `h.fixture('5min'); ${serve}`, { photos: true });
+    // the menus' photographs of the bagel's things first, in a small window, as in play
+    const small = { width: 480, height: 300 };
+    await page.setViewportSize(small);
+    await staged(page, `h.fixture('5min'); ${serve}`);
+    await photograph(page);
     const m = new Matrix(page, 'bagel');
     await bagelCells(m, [['bagel-early', '']]);
     // three hours in, the rail filled up with colour orders still in the deck: they name the bagel's own kinds
+    // (a fixture is a donut's: with it the plate has been changed twice)
+    await page.setViewportSize(small);
     await page.evaluate(
       (code) => new Function('h', code)(window.__hts!),
       `h.fixture('3h'); ${serve}
@@ -676,6 +689,7 @@ test.describe('the screenshot matrix: every screen and every fixture moment, at 
         }
         if (h.state().rail.length < 3) throw new Error('the rail is not full');`,
     );
+    expect(await photographAgain(page), 'the photographs that show pieces are taken again').toBeGreaterThan(10);
     await bagelCells(m, [
       ['bagel-late', ''],
       ['bagel-map', `h.screen('map');`],

@@ -30,13 +30,12 @@ npm run verify    # every verification layer; the gate for a milestone and for d
   the house seed (three draws, with every gated band); the sound bank rendered offline; half an hour of random play;
   and the browser tests tagged `@check` (the first minutes through real input, the same state hash in Node and in
   the browser, the honest picture).
-- **Verify** (2 h 30 min here, on 2026-12-25, from a clean clone with next to nothing beside it, 14 of 14
-  steps; 2 h 01 min of it the browser tests): all of check's layers in full (1,000 find seeds), the whole
-  balance matrix (every model player and policy on five seeds), three shifts of random play to the bell, the
-  budgets in Node and in the browser, and every browser test, among them the first 15 minutes through real
-  input, a whole game to the ending and a Second Helping, the screenshot matrix, the settings and the sound
-  checks. It writes `docs/VERIFY_REPORT.txt` and ends with a table of the brief's budgets, each with its
-  limit and what was measured.
+- **Verify** (3 h 05 min here, on 2026-12-29, from a clean clone with nothing beside it, 15 of 15 steps; 2 h 37 min
+  of it the browser tests): all of check's layers in full (1,000 find seeds), the whole balance matrix (every model
+  player and policy on five seeds), three shifts of random play to the bell, the budgets in Node and in the browser,
+  and every browser test, among them the first 15 minutes through real input, a whole game to the ending and a
+  Second Helping, the screenshot matrix, the settings and the sound checks. It writes `docs/VERIFY_REPORT.txt` and
+  ends with a table of the brief's budgets, each with its limit and what was measured.
 - **Tests.** The dev server and the test build (`npm run build:test`, `dist-test/`) also carry the test hooks
   (`window.__hts`, `src/testhooks/`); the browser tests open the game with `?test=1`, which skips the cold open. The
   release build has none of this. The browser tests run in Playwright 1.63.0's Chromium: where it was built, that

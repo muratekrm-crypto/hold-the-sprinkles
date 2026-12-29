@@ -62,7 +62,7 @@ verify: PASS  (14/14 steps, 8986 s)
   ok  8 budgets      every budget in the brief's table, as measured above                         0.7 s
 ```
 
-`docs/VERIFY_REPORT.txt` holds the whole report.
+`docs/VERIFY_REPORT.txt` holds the whole report of the latest run ("Since it went out", below).
 
 ## The balance against the brief's bands
 
@@ -121,6 +121,35 @@ above settle (`docs/reviews/`).
   name goes here]" (the line `credits.maker` in `src/content/strings/en.ts` and `tr.ts`).
 - Then what tests cannot do: five people playing a first session, one run on a real handheld, and a native
   speaker reading the Turkish.
+
+## Since it went out: the four extras
+
+The four extras named above are built now. The whole verification ran again with all of them in, on
+2026-12-29 in a fresh clone of commit 5c6b7c45: 15 steps of 15 in 11,086 s (one step more than above: the
+trial shift's build). `docs/VERIFY_REPORT.txt` is that run's.
+
+- **A trial shift.** `npm run build:trial` makes the same game in `dist-trial/`, over once the fourth zone
+  is certified, about an hour in. A card says that the shift is over, and the file it exports goes on in
+  the full game.
+- **A window of its own on the desktop.** `tools/desktop/` shows the game in a window with a browser built
+  in (Electron). An automatic test starts it, plays, saves, closes it and opens it again. There is no
+  installer, and it was tried on Linux only.
+- **A photo mode.** P, or the break card. Everything stops, the camera flies, and the picture is saved as
+  a PNG file.
+- **A second order: one everything bagel, hold everything.** It is offered when a shift has ended, with
+  the crew or without. The rules, the count and the prices are the donut's; the plate, the pieces and some
+  65 lines of text in each language are its own. Its cream cheeses are pale and its seeds have their own
+  colours, as the user asked once they had seen it.
+
+To see the bagel without playing for four hours, run `npm run demo:saves`. It writes shift files that
+Import on a time card opens. One of them is a finished shift, from which a bagel can be ordered. The
+preview page has the photo mode and the bagel too.
+
+One thing more has changed for the player: a page closed, reloaded or left in the middle of play loses
+nothing any more. Before, it lost what was done since the last save, half a minute at most (D562).
+
+So 660 of the 661 requirements are done, and one is cut (MS-003, above). What only people can judge is as
+open as it was: "What comes next", from its second point on.
 
 ## The message as it was sent, in Turkish
 

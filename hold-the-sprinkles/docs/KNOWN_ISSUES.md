@@ -1,6 +1,6 @@
 # Known issues
 
-Everything in Hold the Sprinkles that is cut, unverified or imperfect, as of 2026-12-25. What has been put right
+Everything in Hold the Sprinkles that is cut, unverified or imperfect, as of 2026-12-29. What has been put right
 is not here. D455 and its like are entries of `docs/DECISIONS.md`; TOOL-006 and its like are rows of
 `docs/requirements.json`. Times of play are the shift times of the balance simulator's model players
 (`docs/BALANCE.md`), not of people.
@@ -23,23 +23,19 @@ The five that matter most:
   pouch's swell and bounce, the counter over each inlet, the wave of colour at a certificate, a finished zone's
   wipe and confetti, and the light that shifts at a milestone. All seven are built and checked now; when they came
   cannot be mended, so the row is marked cut (MS-003, D429, D455).
-- **The four stretch goals were built after the final report**, for the brief puts them "only after every
-  check in "Verification" passes", which was so for the first time with the final verify (2026-12-25; D558):
-  the trial shift, which is the release, over after zone 3 with a card, its save the full game's (`npm run
-  build:trial`; D560); a desktop window with a smoke test of it (`tools/desktop/`; D561); a photo mode (D563);
-  and a second order, the everything bagel, offered after a finished shift (D564 to D566). They count as done
-  once a full verify has passed with them in (OOS-021 to OOS-024). `npm run build:demo` is something else, the
-  whole game for a hosted preview page (OOS-020, CTX-031).
 
-Nothing on the brief's Core and Supporting lists is cut (CTX-025 to CTX-030).
+Nothing on the brief's Core and Supporting lists is cut (CTX-025 to CTX-030), and its four stretch goals are
+built and verified (OOS-021 to OOS-024): the trial shift (D560), a desktop window with a smoke test (D561), a
+photo mode (D563) and a second order, the everything bagel (D564 to D567).
 
 ## 2. What only a person can judge, and nobody has yet
 
 The person who gave the brief has looked at demos and answered in a line or two. On 2026-12-23: "demo looks
 good but i think you need to improve graphics". On 2026-12-24, with the demo of the graphics pass made for
 that (D468) before them: "grafikler şimdilik iyi sen bitir gerekirse sonra değiştiririz" (the graphics are
-fine for now; finish it, and we change them later if need be). Everything below is known from tests alone;
-`docs/PLAYTEST.md` asks a first-time player for it, by the check named.
+fine for now; finish it, and we change them later if need be). On 2026-12-29, asked about the bagel: "Bagel'da
+değişsin" (let it change there), and of four things to change they chose its colours (D567). Everything below
+is known from tests alone; `docs/PLAYTEST.md` asks a first-time player for it, by the check named.
 
 - **How long a person takes, and where they are bored** (checks 3 and 4). The model players know where everything
   is: they buy their first upgrade after 12 seconds, never search and never hesitate. Whether somebody new finds
@@ -64,8 +60,9 @@ fine for now; finish it, and we change them later if need be). Everything below 
 - **Whether it relaxes, and whether 15 to 45 minutes feel complete** (CTX-007, GEN-002). The report shows that
   each such stretch closes a loop, not that it feels so.
 - **Asked, and not answered yet** by the person who gave the brief: whether one of the four plaques renamed
-  by the name check should change again (D413); and which graphics setting the game chose on their machine
-  and whether it ran smoothly (asked on 2026-12-22, 2026-12-23 and 2026-12-24, `docs/PROGRESS.md`).
+  by the name check should change again (D413); which graphics setting the game chose on their machine and
+  whether it ran smoothly (asked on 2026-12-22, 2026-12-23 and 2026-12-24, `docs/PROGRESS.md`); and how the
+  bagel looks in its new colours (asked on 2026-12-29, D567).
 
 ## 3. What the build does imperfectly
 
@@ -178,28 +175,31 @@ long drip (D553).
   real frame rates on real graphics hardware from a headless machine; say so in the final report and rely on the
   counts above as proxies." Whether the brief's floor, a handheld with a four-core laptop-class processor and
   integrated graphics at 1280 x 800, holds 30 frames a second, or the 60 the brief aims for, is not known
-  (TECH-059, TECH-060). What stands in for it was measured by the final `npm run verify`, on 2026-12-25 with
+  (TECH-059, TECH-060). What stands in for it was measured by the last full `npm run verify`, on 2026-12-29 with
   nothing else running (the ledger rows named; D471). What was taken beside other work, or by hand, is from
   earlier days:
 
 | Budget | Limit | Measured | Row |
 |---|---|---|---|
-| Draw calls in the densest view at High | 200 | 124; 130 with a step of a new time of day; 174 if the whole room were drawn in that frame | TECH-047, D483 |
-| Triangles, the same | 1,200,000 | 1,014,680; 1,060,592 with such a step; 1,141,081 with the whole room; 1,091,239 in a longer search by hand on an earlier build | TECH-047, D473 |
-| Live pieces, the same | 150,000 | 127,082 | TECH-047 |
-| The page's own work a frame at Low, late in the game, 95 frames in 100 | 8 ms | 2.8 ms; 4.5 beside other jobs | TECH-048 |
-| One tick of the simulation | 1.5 ms | 0.025 ms | TECH-043 |
-| The longest stretch of an autosave | 8 ms | 1.8 ms in the browser, 4.8 in Node; **9.6 at a load of 10** | TECH-051 |
-| Playable after the page is opened | 3 s | 2.01 s; **up to 3.3 beside two other jobs** | TECH-053 |
-| Memory after a second half hour of late game | 10% more at most | 0.6% more: 131.5 MB, then 132.3 MB | TECH-049, D517 |
-| A save | 1 MB | 114,935 bytes; the worst that can be, 788,571 | TECH-050 |
-| The build after gzip | 1.5 MB | 650,075 bytes | TECH-052 |
-| Half an hour away, at loading | 250 ms | 38.2 ms | TECH-046 |
-| A whole playthrough without pictures | 180 s | 11.6 s | TECH-044 |
-| The balance matrix | 3,600 s | 818 s; 2,633 beside other work | TECH-045 |
+| Draw calls in the densest view at High | 200 | 138, on the bagel; 144 with a step of a new time of day; 188 if the whole room were drawn in that frame | TECH-047, D483 |
+| Triangles, the same | 1,200,000 | 1,113,110, on the bagel (the donut: 1,014,680); 1,159,022 with such a step; 1,239,511 with the whole room, **over the limit in that one frame**; on the donut 1,091,239 in a longer search by hand on an earlier build | TECH-047, D473 |
+| Live pieces, the same | 150,000 | 127,472 | TECH-047 |
+| The page's own work a frame at Low, late in the game, 95 frames in 100 | 8 ms | 1.8 ms; 4.5 beside other jobs | TECH-048 |
+| One tick of the simulation | 1.5 ms | 0.027 ms | TECH-043 |
+| The longest stretch of an autosave | 8 ms | 2.0 ms in the browser, 4.3 in Node; **9.6 at a load of 10** | TECH-051 |
+| Playable after the page is opened | 3 s | 1.96 s; **up to 3.3 beside two other jobs** | TECH-053 |
+| Memory after a second half hour of late game | 10% more at most | 0.6% more: 132.1 MB, then 132.8 MB | TECH-049, D517 |
+| A save | 1 MB | 114,945 bytes; the worst that can be, 788,581 | TECH-050 |
+| The build after gzip | 1.5 MB | 673,612 bytes | TECH-052 |
+| Half an hour away, at loading | 250 ms | 46.2 ms | TECH-046 |
+| A whole playthrough without pictures | 180 s | 12.9 s | TECH-044 |
+| The balance matrix | 3,600 s | 741 s; 2,633 beside other work | TECH-045 |
 
-- **Two of those are over their limit where the machine was busy** (in bold). The brief has a browser timing fail
-  only when it misses by more than double, and wants the smaller misses listed here (TECH-056).
+- **Three of those can go over their limit** (in bold). Two did where the machine was busy: the brief has a
+  browser timing fail only when it misses by more than double, and wants the smaller misses listed here
+  (TECH-056). The third would take one frame that draws the bagel's densest view and the whole room together.
+  The room is drawn whole only in a shift's first frame, after a change of the graphics setting and after a
+  lost picture (D483).
 - **Graphics drivers.** Every shader is compiled behind the title; what a driver leaves for the first drawing with
   one is not known here, and would show as a hitch at the first pluck, the first gust or the first popping candy
   (D467). What drawing the glaze after the candy saves was measured in software only (D475), and the beige strip
