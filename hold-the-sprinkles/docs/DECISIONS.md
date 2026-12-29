@@ -9562,6 +9562,8 @@ Numbered, newest last. One or two sentences of reasoning each.
     85% of the strip is right, and 79 to 90% was of the whole piece. The limits are as they were.
   - *Held by* the tests named in D566 and by its twelve pictures in `docs/screenshots/s4/`, taken anew and
     looked at.
+  - *Answered.* The user, asked the same day whether the new colours should stay: "Bagel renkleri güzel" (the
+    bagel's colours are nice). They stay.
 - **D568. Loops over the pieces in the air count, they do not iterate (main session, 2026-12-29;
   TECH-032).** In a frame in which popping candy went off, `candyPops` in `src/render/renderer.ts` asked
   `for (const pop of all)` once for every piece in the air, and each time made an iterator and what it

@@ -34,8 +34,9 @@ The person who gave the brief has looked at demos and answered in a line or two.
 good but i think you need to improve graphics". On 2026-12-24, with the demo of the graphics pass made for
 that (D468) before them: "grafikler şimdilik iyi sen bitir gerekirse sonra değiştiririz" (the graphics are
 fine for now; finish it, and we change them later if need be). On 2026-12-29, asked about the bagel: "Bagel'da
-değişsin" (let it change there), and of four things to change they chose its colours (D567). Everything below
-is known from tests alone; `docs/PLAYTEST.md` asks a first-time player for it, by the check named.
+değişsin" (let it change there), and of four things to change they chose its colours; of the new ones, the same
+day: "Bagel renkleri güzel" (the bagel's colours are nice), so they stay (D567). Everything below is known from
+tests alone; `docs/PLAYTEST.md` asks a first-time player for it, by the check named.
 
 - **How long a person takes, and where they are bored** (checks 3 and 4). The model players know where everything
   is: they buy their first upgrade after 12 seconds, never search and never hesitate. Whether somebody new finds
@@ -61,8 +62,8 @@ is known from tests alone; `docs/PLAYTEST.md` asks a first-time player for it, b
   each such stretch closes a loop, not that it feels so.
 - **Asked, and not answered yet** by the person who gave the brief: whether one of the four plaques renamed
   by the name check should change again (D413); which graphics setting the game chose on their machine and
-  whether it ran smoothly (asked on 2026-12-22, 2026-12-23 and 2026-12-24, `docs/PROGRESS.md`); and how the
-  bagel looks in its new colours (asked on 2026-12-29, D567).
+  whether it ran smoothly (asked from 2026-12-22 on, last on 2026-12-29); and the name for the credits
+  (section 3).
 
 ## 3. What the build does imperfectly
 

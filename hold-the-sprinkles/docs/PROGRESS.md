@@ -1077,7 +1077,8 @@ the work does not wait for the answer.
   goals are built. The user has a demo of it since that day at 12:01 UTC, with three shift files to open; the
   kept save of schema 11 is made (from a1bcd786), and `npm run demo:saves` writes a finished shift too, from
   which a bagel can be ordered.
-- S-5, the bagel in natural colours, is merged (2026-12-29; D567), as the user asked that day.
+- S-5, the bagel in natural colours, is merged (2026-12-29; D567), as the user asked that day. Asked whether
+  they should stay, the user answered the same day: "Bagel renkleri güzel" (the bagel's colours are nice).
 - **The full verify with all of it in**, 2026-12-29, done at 16:07 UTC (main session): 5c6b7c45 cloned
   afresh, `npm ci` and `npm run verify` with nothing beside it: PASS, 15/15 steps, 11,086 s
   (`docs/VERIFY_REPORT.txt`). Of its 667 browser tests 650 passed, 17 are skipped by design and none failed;
