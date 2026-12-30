@@ -7,7 +7,7 @@
 //   node tests/fixtures/saves/make/make.mjs <scratch dir> [fixture name...]
 //
 // Run from hold-the-sprinkles/. Needs the commits (a full clone, not a shallow one).
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { brotliCompressSync, constants } from 'node:zlib';
@@ -33,6 +33,11 @@ export const BUILDS = [
 
 const here = resolve(import.meta.dirname);
 const project = resolve(here, '../../../..');
+/** Where a commit has the project: at its root, or, up to 854e474d, in the folder hold-the-sprinkles/ (D572). */
+const projectIn = (commit) => {
+  const folder = `${commit}:hold-the-sprinkles`;
+  return spawnSync('git', ['-C', project, 'cat-file', '-e', folder]).status === 0 ? folder : commit;
+};
 const fixtures = resolve(here, '..');
 const scratch = resolve(process.argv[2] ?? '');
 if (!process.argv[2]) throw new Error('usage: node tests/fixtures/saves/make/make.mjs <scratch dir> [name...]');
@@ -42,7 +47,7 @@ for (const b of BUILDS) {
   const src = join(scratch, 'src', b.commit);
   if (!existsSync(join(src, 'hold-the-sprinkles'))) {
     mkdirSync(src, { recursive: true });
-    const tar = execFileSync('git', ['-C', project, 'archive', b.commit, '--', 'src', 'tools', 'tests/rules', 'package.json'], { maxBuffer: 1 << 28 });
+    const tar = execFileSync('git', ['-C', project, 'archive', projectIn(b.commit), '--', 'src', 'tools', 'tests/rules', 'package.json'], { maxBuffer: 1 << 28 });
     mkdirSync(join(src, 'hold-the-sprinkles'), { recursive: true });
     execFileSync('tar', ['-x', '-C', join(src, 'hold-the-sprinkles')], { input: tar });
   }

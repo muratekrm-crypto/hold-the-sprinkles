@@ -2,7 +2,7 @@
 
 Numbered, newest last. One or two sentences of reasoning each.
 
-- **D1. Project directory.** The game lives in `hold-the-sprinkles/` because the repository root is not
+- **D1. Project directory (replaced by D572).** The game lives in `hold-the-sprinkles/` because the repository root is not
   empty (it has a README). `CLAUDE.md` is at the repository root, where sessions start.
 - **D2. SPEC source.** `docs/SPEC.md` was copied from `prompts/hold-the-sprinkles-build-prompt.md` on
   branch `origin/claude/fervent-franklin-lp3h6k` rather than retyped; its character and word counts
@@ -9617,3 +9617,19 @@ Numbered, newest last. One or two sentences of reasoning each.
   - *Size.* The branch's commits hold 286 MB, its last state alone 127 MB, nearly all of it the pictures in
     `docs/screenshots/`. Merged as one commit (squash), the main branch takes only the second; the single
     commits, which these documents name, can then be read in the pull request.
+- **D572. The game has a repository of its own (the user, 2026-12-30; CTX-013, WORK-005; replaces D1).** With
+  D571's pull request merged, the user wrote "Repolarda ayri bir sekilde gorunmuyo proje" (the project does not
+  show separately among the repositories), and, asked whether to open one for it, "Evet ayrı repo aç" (yes, open a
+  separate repository).
+  - It is called `hold-the-sprinkles` and is private. The project is its root: everything in the folder of that
+    name moved up one level, the game's README is the repository's, and `CLAUDE.md` speaks of one project again.
+  - The history came along whole, every commit under the hash it had, so that the commits these documents name
+    can be looked up here. Up to 854e474d the project stands in them in its folder: `git show
+    5c6b7c45:hold-the-sprinkles/package.json`; `git log --follow <file>` reads on through the move. The two
+    scripts that remake old saves and settings from the builds that wrote them look there
+    (`tests/fixtures/saves/make/make.mjs`, `tests/fixtures/settings/make.mjs`), and still give the kept files byte
+    for byte.
+  - The game, its tests and its pictures are the same files as before. `coding-experiments` keeps the copy that was
+    merged there (a46afe0f), which is not worked on any more.
+  - *Rejected:* one commit with the last state only. It is smaller, but the documents' commits and those two scripts
+    would have nothing here to point to.

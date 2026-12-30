@@ -1,38 +1,33 @@
-# coding-experiments
+# Hold the Sprinkles
 
-Each project in this repository has a folder of its own. What stands here is for work in
-`hold-the-sprinkles/` only: none of it applies to the other folders.
+A first-person 3D incremental game for the browser, the one project of this repository (D572). The build
+brief is `docs/SPEC.md` (saved unchanged; never edit it).
 
-## Hold the Sprinkles (`hold-the-sprinkles/`)
+## After any restart: read these first, in this order
 
-A first-person 3D incremental game for the browser. The build brief is `hold-the-sprinkles/docs/SPEC.md`
-(saved unchanged; never edit it).
-
-### After any restart: read these first, in this order
-
-1. `/home/user/coding-experiments/hold-the-sprinkles/docs/PROGRESS.md` (current milestone, what is done, what is next, open problems)
-2. `/home/user/coding-experiments/hold-the-sprinkles/docs/DECISIONS.md` (numbered decisions and why)
-3. `/home/user/coding-experiments/hold-the-sprinkles/docs/requirements.json` (the ledger: every requirement, status, evidence)
-4. `/home/user/coding-experiments/hold-the-sprinkles/docs/SPEC.md` when a detail is in doubt: the exact wording matters
+1. `/home/user/hold-the-sprinkles/docs/PROGRESS.md` (current milestone, what is done, what is next, open problems)
+2. `/home/user/hold-the-sprinkles/docs/DECISIONS.md` (numbered decisions and why)
+3. `/home/user/hold-the-sprinkles/docs/requirements.json` (the ledger: every requirement, status, evidence)
+4. `/home/user/hold-the-sprinkles/docs/SPEC.md` when a detail is in doubt: the exact wording matters
 
 Then follow the working agreement below: the work goes on by itself, one job after another, unless
 `docs/PROGRESS.md` says at its top that it is stopped. While it goes on: decide, record, continue.
 
-### Working agreement with the user (from 2026-12-15, D194; changed 2026-12-20, D320, D339 and D340, and 2026-12-22, D446)
+## Working agreement with the user (from 2026-12-15, D194; changed 2026-12-20, D320, D339 and D340, and 2026-12-22, D446)
 
 - When a job is finished (merged), start the next one at once: the user does not need to type
   "continue" (D320) and is not asked whether to go on. There is no usage limit any more (D339). Jobs that
   keep to different files run two at a time (D340).
-- Every job left is in `hold-the-sprinkles/docs/JOBS.md` with a tier from 1 (very easy) to 5 (very
-  hard). A job runs as a subagent on its tier's setting: tier 1 the smaller, faster model at default
-  effort; tiers 2 to 5 the main model at default, high, extra-high and max effort. Since 2026-12-22 the
-  main model is its newer version, as the user asked, the one this chat is set to (D446): whenever the
-  chat's model changes, check which version a new job gets.
+- Every job left is in `docs/JOBS.md` with a tier from 1 (very easy) to 5 (very hard). A job runs as a
+  subagent on its tier's setting: tier 1 the smaller, faster model at default effort; tiers 2 to 5 the
+  main model at default, high, extra-high and max effort. Since 2026-12-22 the main model is its newer
+  version, as the user asked, the one this chat is set to (D446): whenever the chat's model changes, check
+  which version a new job gets.
 - After every big update (each milestone exit, and every tier 4 or 5 job), show the user a demo of the
   game and ask for their opinion, without waiting for the answer: go on with the next job, and when the
   answer comes, review it and do what they ask (D320).
 
-### Commands (run inside `hold-the-sprinkles/`)
+## Commands (run at the repository's root)
 
 ```bash
 npm ci                 # install (exact pinned versions)
@@ -51,7 +46,7 @@ node tools/ledger.ts   # requirements ledger: summary, list, set <ID> <status> "
 Browser tests use the Chromium already installed under `/opt/pw-browsers` (Playwright 1.63.0 is pinned to
 match it). Do not run `playwright install`.
 
-### Architecture invariants (docs/SPEC.md, "Technology and architecture")
+## Architecture invariants (docs/SPEC.md, "Technology and architecture")
 
 1. `src/sim/` is a pure simulation core: no DOM, no three.js, no wall clock, no `Math.random`, and no
    engine-dependent float functions (use `src/sim/dmath.ts`, not `Math.sin`). Fixed 60 Hz ticks. State
@@ -70,7 +65,7 @@ Other standing rules: sprinkle counts are integers; money is integer `mc` (thous
 $0.01 = 1,000 mc) and is rounded down on screen; every string goes through the key-based table in both
 English and Turkish; test hooks exist only in dev/test builds (`__TEST_HOOKS__`).
 
-### The eight pillars, one line each
+## The eight pillars, one line each
 
 1. The number only goes down, and it is honest: exactly 31,415,926, each one tracked, never added back.
 2. Every purchase is felt: a new verb, a removed friction, or a visible 10%+ change.
@@ -81,15 +76,16 @@ English and Turkish; test hooks exist only in dev/test builds (`__TEST_HOOKS__`)
 7. End on a high: finish while still accelerating, stage the ending, then offer seconds.
 8. Comfortable for hours: everything that strains hands, eyes or stomach has an option from minute one.
 
-### Working rules
+## Working rules
 
-- Work on the branch your session names (the game was built on `claude/affectionate-hypatia-shd35w`); commit
-  when `npm run check` is green; push with `git push -u origin <branch>`. No pull request unless asked.
+- Work on the branch your session names; commit when `npm run check` is green; push with
+  `git push -u origin <branch>`. No pull request unless asked.
 - Update `docs/PROGRESS.md` at the end of every block of work, and `docs/DECISIONS.md` for anything a
   maintainer would otherwise have to guess.
 - A requirement is done only with evidence (a command and its output, a test name, or an image that was
   actually opened). Record it in the ledger with `node tools/ledger.ts set`.
 - Do not weaken a band, delete a check or tune a policy to get to green. If a check is wrong, fix the
   check and record why.
-- The research behind the brief lives on branch `origin/claude/fervent-franklin-lp3h6k` under
-  `research_notes/` and `reports/`; it is background only and never overrides the brief.
+- The research behind the brief lives in the repository `coding-experiments`, on its branch
+  `claude/fervent-franklin-lp3h6k`, under `research_notes/` and `reports/`; it is background only and never
+  overrides the brief.

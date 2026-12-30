@@ -5,7 +5,7 @@
 // settings screen would, and keeps what it wrote under its key.
 //
 //   node tests/fixtures/settings/make.mjs <scratch dir>        (from hold-the-sprinkles/)
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -41,13 +41,18 @@ const CHANGES = [
 
 const here = resolve(import.meta.dirname);
 const project = resolve(here, '../../..');
+/** Where a commit has the project: at its root, or, up to 854e474d, in the folder hold-the-sprinkles/ (D572). */
+const projectIn = (commit) => {
+  const folder = `${commit}:hold-the-sprinkles`;
+  return spawnSync('git', ['-C', project, 'cat-file', '-e', folder]).status === 0 ? folder : commit;
+};
 const scratch = process.argv[2];
 if (!scratch) throw new Error('usage: node tests/fixtures/settings/make.mjs <scratch dir>');
 for (const b of BUILDS) {
   const src = join(resolve(scratch), 'settings-src', b.commit);
   if (!existsSync(join(src, 'src'))) {
     mkdirSync(src, { recursive: true });
-    execFileSync('tar', ['-x', '-C', src], { input: execFileSync('git', ['-C', project, 'archive', b.commit, '--', 'src', 'package.json'], { maxBuffer: 1 << 28 }) });
+    execFileSync('tar', ['-x', '-C', src], { input: execFileSync('git', ['-C', project, 'archive', projectIn(b.commit), '--', 'src', 'package.json'], { maxBuffer: 1 << 28 }) });
   }
   const { SettingsStore, SETTINGS_KEY } = await import(pathToFileURL(join(src, 'src/platform/settings.ts')).href);
   const kv = new Map();
