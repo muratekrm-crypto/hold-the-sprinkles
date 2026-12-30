@@ -1,10 +1,14 @@
 # coding-experiments
 
-This repository holds one project: **Hold the Sprinkles**, a first-person 3D incremental game for the
-browser, in `hold-the-sprinkles/`. The build brief is `hold-the-sprinkles/docs/SPEC.md` (saved unchanged;
-never edit it).
+Each project in this repository has a folder of its own. What stands here is for work in
+`hold-the-sprinkles/` only: none of it applies to the other folders.
 
-## After any restart: read these first, in this order
+## Hold the Sprinkles (`hold-the-sprinkles/`)
+
+A first-person 3D incremental game for the browser. The build brief is `hold-the-sprinkles/docs/SPEC.md`
+(saved unchanged; never edit it).
+
+### After any restart: read these first, in this order
 
 1. `/home/user/coding-experiments/hold-the-sprinkles/docs/PROGRESS.md` (current milestone, what is done, what is next, open problems)
 2. `/home/user/coding-experiments/hold-the-sprinkles/docs/DECISIONS.md` (numbered decisions and why)
@@ -14,7 +18,7 @@ never edit it).
 Then follow the working agreement below: the work goes on by itself, one job after another, unless
 `docs/PROGRESS.md` says at its top that it is stopped. While it goes on: decide, record, continue.
 
-## Working agreement with the user (from 2026-12-15, D194; changed 2026-12-20, D320, D339 and D340, and 2026-12-22, D446)
+### Working agreement with the user (from 2026-12-15, D194; changed 2026-12-20, D320, D339 and D340, and 2026-12-22, D446)
 
 - When a job is finished (merged), start the next one at once: the user does not need to type
   "continue" (D320) and is not asked whether to go on. There is no usage limit any more (D339). Jobs that
@@ -28,7 +32,7 @@ Then follow the working agreement below: the work goes on by itself, one job aft
   game and ask for their opinion, without waiting for the answer: go on with the next job, and when the
   answer comes, review it and do what they ask (D320).
 
-## Commands (run inside `hold-the-sprinkles/`)
+### Commands (run inside `hold-the-sprinkles/`)
 
 ```bash
 npm ci                 # install (exact pinned versions)
@@ -47,7 +51,7 @@ node tools/ledger.ts   # requirements ledger: summary, list, set <ID> <status> "
 Browser tests use the Chromium already installed under `/opt/pw-browsers` (Playwright 1.63.0 is pinned to
 match it). Do not run `playwright install`.
 
-## Architecture invariants (docs/SPEC.md, "Technology and architecture")
+### Architecture invariants (docs/SPEC.md, "Technology and architecture")
 
 1. `src/sim/` is a pure simulation core: no DOM, no three.js, no wall clock, no `Math.random`, and no
    engine-dependent float functions (use `src/sim/dmath.ts`, not `Math.sin`). Fixed 60 Hz ticks. State
@@ -66,7 +70,7 @@ Other standing rules: sprinkle counts are integers; money is integer `mc` (thous
 $0.01 = 1,000 mc) and is rounded down on screen; every string goes through the key-based table in both
 English and Turkish; test hooks exist only in dev/test builds (`__TEST_HOOKS__`).
 
-## The eight pillars, one line each
+### The eight pillars, one line each
 
 1. The number only goes down, and it is honest: exactly 31,415,926, each one tracked, never added back.
 2. Every purchase is felt: a new verb, a removed friction, or a visible 10%+ change.
@@ -77,10 +81,10 @@ English and Turkish; test hooks exist only in dev/test builds (`__TEST_HOOKS__`)
 7. End on a high: finish while still accelerating, stage the ending, then offer seconds.
 8. Comfortable for hours: everything that strains hands, eyes or stomach has an option from minute one.
 
-## Working rules
+### Working rules
 
-- Work on branch `claude/affectionate-hypatia-shd35w`; commit when `npm run check` is green; push with
-  `git push -u origin claude/affectionate-hypatia-shd35w`. No pull request unless asked.
+- Work on the branch your session names (the game was built on `claude/affectionate-hypatia-shd35w`); commit
+  when `npm run check` is green; push with `git push -u origin <branch>`. No pull request unless asked.
 - Update `docs/PROGRESS.md` at the end of every block of work, and `docs/DECISIONS.md` for anything a
   maintainer would otherwise have to guess.
 - A requirement is done only with evidence (a command and its output, a test name, or an image that was

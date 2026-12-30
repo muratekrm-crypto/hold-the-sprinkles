@@ -23,7 +23,8 @@ cut with its reason (MS-003). `npm run verify` is green from a clean clone with 
 (5c6b7c45, 15 of 15 steps). `docs/FINAL_REPORT.md` says what there is.**
 
 **What starts work again is the user's word:** an answer to something they were asked
-(`docs/KNOWN_ISSUES.md`, section 2, "Asked, and not answered yet"), a fault they report, or a new wish.
+(`docs/KNOWN_ISSUES.md`, section 2, "Asked, and not answered yet"), a fault they report, a new wish, or
+something that comes up in the pull request (D571).
 
 **When there is work, there is no usage limit since 2026-12-20 (D339): the next job starts as soon as one is
 finished, with no "continue" needed and no asking (D320, D339), two at a time where they keep to their own
@@ -1081,6 +1082,9 @@ the work does not wait for the answer.
   they should stay, the user answered the same day: "Bagel renkleri güzel" (the bagel's colours are nice).
 - The credits name the maker since 2026-12-30, as the user answered that day (D570): the marked place on the
   title's page and at the foot of the ending's receipt is gone.
+- The game goes into the main branch by a pull request of its own, opened on 2026-12-30 as the user asked
+  (D571). `CLAUDE.md` and the root README speak of this game's folder only since then, for the main branch
+  holds other projects too.
 - **The full verify with all of it in**, 2026-12-29, done at 16:07 UTC (main session): 5c6b7c45 cloned
   afresh, `npm ci` and `npm run verify` with nothing beside it: PASS, 15/15 steps, 11,086 s
   (`docs/VERIFY_REPORT.txt`). Of its 667 browser tests 650 passed, 17 are skipped by design and none failed;

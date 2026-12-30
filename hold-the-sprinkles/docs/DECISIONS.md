@@ -9605,3 +9605,15 @@ Numbered, newest last. One or two sentences of reasoning each.
   - *To change it,* change that line.
   - *Held by* `tests/content/tables.test.ts` (a name, no marked place), `tests/e2e/title.spec.ts` (on the
     title, the same in both languages), `ending.spec.ts` and `wholegame.spec.ts` (on the receipt).
+- **D571. The game goes into the main branch by a pull request of its own (the user, 2026-12-30; WORK-005).**
+  Asked whether to open one, the user answered "PR aç" and "ayrı pr açıyosun githuba dimi" (open the PR; a
+  separate one on GitHub, right?).
+  - The main branch holds other projects by now, each in a folder of its own, and no `CLAUDE.md`. The one of
+    this branch said that the repository holds one project, told every session to work on this build's branch,
+    and has the work go on by itself: right for this game, wrong for the others. It stays at the root, where
+    the brief wants it, as one section for work in `hold-the-sprinkles/` only. The root README names the game
+    as one project of several.
+  - The game, its tests and its builds are as they were, and no file of another project is touched.
+  - *Size.* The branch's commits hold 286 MB, its last state alone 127 MB, nearly all of it the pictures in
+    `docs/screenshots/`. Merged as one commit (squash), the main branch takes only the second; the single
+    commits, which these documents name, can then be read in the pull request.
