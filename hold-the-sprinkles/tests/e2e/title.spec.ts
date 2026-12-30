@@ -4,6 +4,7 @@
 // taken or written by being shown. The benchmark behind the title still times the view at work (D452).
 
 import type { Page } from '@playwright/test';
+import { MAKER } from '../../src/content/credits.ts';
 import { PLATE_BAGEL } from '../../src/content/plates.ts';
 import { R_MAJOR, R_TUBE, TOTAL_SPRINKLES } from '../../src/sim/geom.ts';
 import { expect, test, windowAt } from './fixtures.ts';
@@ -284,6 +285,18 @@ test('with a shift saved, the donut is that shift, at its time of day; it is onl
   await page.waitForFunction(() => window.__hts!.mode() === 'play');
   expect((await drawn(page)).removed).toBeGreaterThanOrEqual(was.removed);
   expect(await page.evaluate(() => window.__hts!.slot())).toBe(1);
+});
+
+test('the credits name the maker at their top, by the same name in every language', async ({ page }) => {
+  await title(page);
+  await page.click('.title-btn.credits');
+  const made = page.locator('.screen.credits .credit-section').first();
+  for (const [lang, head] of [['en', 'Made by'], ['tr', 'Yapan'], ['en', 'Made by']] as const) {
+    await page.evaluate((l) => window.__hts!.locale(l), lang);
+    await expect(made.locator('.group-title')).toHaveText(head);
+    await expect(made.locator('.credit-maker')).toHaveText(MAKER);
+    await expect(made.locator('.credit-maker')).toHaveAttribute('translate', 'no');
+  }
 });
 
 test('the benchmark behind the title times the view at work, from the eyes at the Pass, and leaves the title its own picture', async ({ page }) => {

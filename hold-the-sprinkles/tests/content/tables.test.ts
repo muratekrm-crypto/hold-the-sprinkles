@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CREDITS, CREDIT_GROUPS } from '../../src/content/credits.ts';
+import { CREDITS, CREDIT_GROUPS, MAKER } from '../../src/content/credits.ts';
 import { STAT_DEFAULTS, STAT_KEYS, STAT_UNITS } from '../../src/content/stats.ts';
 import { TOPPINGS } from '../../src/content/toppings.ts';
 import { PATTERNS } from '../../src/render/pattern.ts';
@@ -42,6 +42,12 @@ describe('content tables', () => {
       expect(STAT_UNITS[k]).toBeDefined();
       expect(Number.isFinite(STAT_DEFAULTS[k])).toBe(true);
     }
+  });
+
+  it('names the maker, where a marked place stood until the name was given (UI-021, D570)', () => {
+    expect(MAKER).toBe(MAKER.trim());
+    expect(MAKER.length).toBeGreaterThan(1);
+    expect(MAKER).not.toMatch(/[[\]{}<>]/);
   });
 
   it('credits every package the game is built with, with the licence the package declares', () => {

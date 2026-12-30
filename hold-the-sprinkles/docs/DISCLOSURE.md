@@ -40,5 +40,5 @@ Glaze"), and three lines that borrowed a slogan or a film's line were rewritten.
 (`docs/PLAYTEST.md`): how it feels in the hand, how it runs on a real graphics card and with a real gamepad, and
 how some of the sounds sit are known only from tests.
 
-The in-game Credits keep a marked place for the maker's name, for whoever ships the game to fill in. No studio
-or person is named who did not take part.
+The in-game Credits name as the maker the person who gave the brief, by the name they gave for it (D570). No
+studio or person is named who did not take part.

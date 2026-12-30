@@ -8,7 +8,9 @@ verify` of 2026-12-29, with the trial shift, the photo mode and the everything b
 S-5), and looked at that day: the sheets whole, and several to a page the 36 full-size pictures that are new and the
 32 that differ from those of 2026-12-25, which had all been looked at, by more than a few pixels. The bagel's 108
 cells in play were taken once more the same day and the sheets made again with them (D569: before, some of the menus'
-photographs were empty in them, by the test's own doing).
+photographs were empty in them, by the test's own doing). The cells `credits` and `ending-credits` were taken again on
+2026-12-30, once the credits had the maker's name (D570), and the five full-size pictures of them here are those. The
+sheets were made before that: on them, very small, the marked place still stands there.
 
 The matrix: 6 sizes (1280 x 720, 1280 x 800, 1366 x 768, 1920 x 1080, 2560 x 1440, 3440 x 1440) x 3 languages
 (English, Turkish, the pseudo-locale 40% longer) x 75 pictures = 1,350 cells. The 75 per size and language are 46 with

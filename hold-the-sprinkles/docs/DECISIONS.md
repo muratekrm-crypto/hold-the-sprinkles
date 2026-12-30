@@ -9594,3 +9594,14 @@ Numbered, newest last. One or two sentences of reasoning each.
   - *The full verify stands.* Nothing of the game has changed, only three files of its tests. The bagel's
     108 cells in play were taken again, and the kept pictures and sheets made of them and of the run's other
     1,242.
+- **D570. The credits name the maker (the user, 2026-12-30; UI-021).** The brief wants a marked place there for
+  whoever ships the game to fill in, and no invented name. Asked for one and shown where it stands, the user
+  gave their own: "Şimdilik [the name] yaz öyle kalsın" (for now write [the name], and let it stay so).
+  - It is one line, `MAKER` in `src/content/credits.ts`, beside the names of the libraries and typefaces: a
+    proper name, the same in every language and kept from translation, so no longer a string of the two tables
+    (`credits.maker` is gone). The credits on the title and those at the foot of the ending's receipt read it.
+  - On the title it stood in a box with a dashed edge, which said "to be filled in". It is a plain line now, a
+    little larger than the names below it. On the receipt it was in italics and still is, like a signature.
+  - *To change it,* change that line.
+  - *Held by* `tests/content/tables.test.ts` (a name, no marked place), `tests/e2e/title.spec.ts` (on the
+    title, the same in both languages), `ending.spec.ts` and `wholegame.spec.ts` (on the receipt).

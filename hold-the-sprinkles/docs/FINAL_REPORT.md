@@ -148,8 +148,10 @@ preview page has the photo mode and the bagel too.
 One thing more has changed for the player: a page closed, reloaded or left in the middle of play loses
 nothing any more. Before, it lost what was done since the last save, half a minute at most (D562).
 
+The marked place in the credits has its name since 2026-12-30: the user gave it (D570).
+
 So 660 of the 661 requirements are done, and one is cut (MS-003, above). What only people can judge is as
-open as it was: "What comes next", from its second point on.
+open as it was: "What comes next", from its second point on, but for that name.
 
 ## The message as it was sent, in Turkish
 

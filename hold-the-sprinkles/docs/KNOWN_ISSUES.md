@@ -1,6 +1,6 @@
 # Known issues
 
-Everything in Hold the Sprinkles that is cut, unverified or imperfect, as of 2026-12-29. What has been put right
+Everything in Hold the Sprinkles that is cut, unverified or imperfect, as of 2026-12-30. What has been put right
 is not here. D455 and its like are entries of `docs/DECISIONS.md`; TOOL-006 and its like are rows of
 `docs/requirements.json`. Times of play are the shift times of the balance simulator's model players
 (`docs/BALANCE.md`), not of people.
@@ -61,9 +61,8 @@ tests alone; `docs/PLAYTEST.md` asks a first-time player for it, by the check na
 - **Whether it relaxes, and whether 15 to 45 minutes feel complete** (CTX-007, GEN-002). The report shows that
   each such stretch closes a loop, not that it feels so.
 - **Asked, and not answered yet** by the person who gave the brief: whether one of the four plaques renamed
-  by the name check should change again (D413); which graphics setting the game chose on their machine and
-  whether it ran smoothly (asked from 2026-12-22 on, last on 2026-12-29); and the name for the credits
-  (section 3).
+  by the name check should change again (D413); and which graphics setting the game chose on their machine and
+  whether it ran smoothly (asked from 2026-12-22 on, last on 2026-12-29).
 
 ## 3. What the build does imperfectly
 
@@ -109,8 +108,6 @@ tests alone; `docs/PLAYTEST.md` asks a first-time player for it, by the check na
   told.
 - **A save from an older development build is brought up to date without a word** where levels are paid back or a
   perk is put back: the player finds the money or the stars and no message (D404, D405).
-- **The credits do not name a maker.** `credits.maker` reads "[The maker's name goes here]" in both languages, for
-  whoever ships the game to fill in.
 
 ### Small windows
 

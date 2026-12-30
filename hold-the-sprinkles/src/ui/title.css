@@ -790,13 +790,9 @@
 
 .credit-maker {
   margin: 0.2rem 0 0;
-  padding: 0.5rem 0.7rem;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 1rem;
-  background: var(--receipt);
-  border: 2px dashed var(--choc);
-  border-radius: 6px;
+  padding: 0.3rem 0.2rem;
+  font-weight: 700;
+  font-size: 1.2rem;
 }
 
 .credit-list {

@@ -3,8 +3,7 @@
 What Hold the Sprinkles is built with: every package in `package.json`, at the exact version it is pinned to,
 with the licence the package itself declares and what it is used for; then the three typefaces. The in-game
 Credits (the title screen, and the receipt at the ending) name the same libraries, typefaces and tools with their
-licences, from `src/content/credits.ts`; the maker's name there is a marked placeholder, `credits.maker`, for
-whoever ships the game.
+licences, from `src/content/credits.ts`. The maker's name there (`MAKER`) is the one the user gave for it (D570).
 
 ## Packages
 

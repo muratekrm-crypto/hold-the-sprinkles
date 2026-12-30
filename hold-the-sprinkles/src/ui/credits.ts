@@ -1,8 +1,7 @@
-// The credits page on the title screen: who made the game (a marked placeholder
-// for the maker's name; no studio or person is invented), and the libraries,
+// The credits page on the title screen: who made the game, and the libraries,
 // typefaces and tools it is made with, with their licences.
 
-import { CREDITS, CREDIT_GROUPS, type CreditGroup } from '../content/credits.ts';
+import { CREDITS, CREDIT_GROUPS, MAKER, type CreditGroup } from '../content/credits.ts';
 import { t, type StrKey } from '../i18n/index.ts';
 import type { UiNav } from '../platform/input.ts';
 import { el, setText } from './dom.ts';
@@ -15,7 +14,6 @@ export class CreditsScreen {
   private readonly list: HTMLElement;
   private readonly heads: { el: HTMLElement; key: StrKey }[] = [];
   private readonly title: HTMLElement;
-  private readonly maker: HTMLElement;
   private readonly handmade: HTMLElement;
   private readonly closeBtn: HTMLButtonElement;
 
@@ -31,7 +29,10 @@ export class CreditsScreen {
     const made = el('section', 'credit-section', this.list);
     const madeHead = el('h3', 'group-title', made);
     this.heads.push({ el: madeHead, key: 'credits.made' });
-    this.maker = el('p', 'credit-maker', made);
+    // proper names and licence names: the same in every language
+    const maker = el('p', 'credit-maker', made);
+    maker.textContent = MAKER;
+    maker.translate = false;
     for (const g of CREDIT_GROUPS) {
       const sec = el('section', 'credit-section', this.list);
       const h = el('h3', 'group-title', sec);
@@ -39,7 +40,6 @@ export class CreditsScreen {
       const ul = el('ul', 'credit-list', sec);
       for (const c of CREDITS.filter((x) => x.group === g)) {
         const li = el('li', 'credit-line', ul);
-        // proper names and licence names: the same in every language
         const name = el('span', 'credit-name', li);
         name.textContent = c.name;
         name.translate = false;
@@ -59,7 +59,6 @@ export class CreditsScreen {
 
   relabel(): void {
     setText(this.title, t('credits.title'));
-    setText(this.maker, t('credits.maker'));
     setText(this.handmade, t('credits.handmade'));
     setText(this.closeBtn, t('ui.close'));
     for (const h of this.heads) setText(h.el, t(h.key));

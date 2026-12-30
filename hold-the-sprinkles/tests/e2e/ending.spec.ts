@@ -14,6 +14,7 @@
 // the results; every action that belongs to the ending is a real key or click.
 
 import type { Page } from '@playwright/test';
+import { MAKER } from '../../src/content/credits.ts';
 import { ENDING_SHOW } from '../../src/content/ending.ts';
 import { HAIR_INDEX } from '../../src/content/finds.ts';
 import { AFTER_BELL_SECS } from '../../src/content/tickets.ts';
@@ -225,7 +226,7 @@ test('the ending: the bell rung, the hand takes the plate, the last ticket, the 
   await expect(paper).toContainText(t('receipt.stamp'));
   await expect(paper.locator('.receipt-row', { hasText: t('receipt.removed') }).locator('.receipt-value')).toHaveText(TOTAL_SPRINKLES.toLocaleString('en-US'));
   await expect(paper.locator('.receipt-star:not(.off)')).toHaveCount(4);
-  await expect(paper).toContainText(t('credits.maker'));
+  await expect(paper.locator('.receipt-credit-maker')).toHaveText(MAKER);
   await expect(paper.locator('.receipt-graph-line')).toHaveCount(1);
 
   // the credits roll after a moment, at their own pace, until the player takes the paper

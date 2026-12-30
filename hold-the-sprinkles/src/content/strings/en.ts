@@ -1606,7 +1606,6 @@ export const EN = {
 
   'credits.title': 'Credits',
   'credits.made': 'Made by',
-  'credits.maker': '[The maker\'s name goes here]',
   'credits.code': 'Built with',
   'credits.type': 'Typefaces',
   'credits.tools': 'Checked with',

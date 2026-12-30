@@ -11,7 +11,7 @@
 // the ending"), and prints the best time for this kind of shift on this device,
 // the plaques held and the Staff Party Fund's decorations.
 
-import { CREDITS, CREDIT_GROUPS, type CreditGroup } from '../content/credits.ts';
+import { CREDITS, CREDIT_GROUPS, MAKER, type CreditGroup } from '../content/credits.ts';
 import { achKey, fmtFixed, fmtInt, fmtMoney, modeKey, partyKey, t, upper, type StrKey } from '../i18n/index.ts';
 import { fmtClock } from '../i18n/format.ts';
 import type { UiNav } from '../platform/input.ts';
@@ -248,12 +248,12 @@ export class EndingScreen {
     // the credits, rolling up over the foot of it
     line('receipt-title', t('credits.title'));
     head('credits.made');
-    line('receipt-credit-maker', t('credits.maker'));
+    // proper names and licence names: the same in every language
+    line('receipt-credit-maker', MAKER).translate = false;
     for (const grp of CREDIT_GROUPS) {
       head(GROUP_KEYS[grp]);
       for (const c of CREDITS.filter((x) => x.group === grp)) {
         const e = el('div', 'receipt-row', b);
-        // proper names and licence names: the same in every language
         e.translate = false;
         el('span', 'receipt-label', e).textContent = c.name;
         el('span', 'receipt-value receipt-licence', e).textContent = c.licence;

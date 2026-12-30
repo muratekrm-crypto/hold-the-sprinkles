@@ -18,9 +18,9 @@
 
 **Status: finished on 2026-12-29, and stopped there, because no job is left. Everything in the brief is
 built, its four stretch goals too (S-1 to S-4, D558 to D566), and what the user has asked for since (S-5,
-D567). Of its 661 requirements 660 are done with evidence and one is cut with its reason (MS-003). `npm run
-verify` is green from a clean clone with all of it in (5c6b7c45, 15 of 15 steps). `docs/FINAL_REPORT.md`
-says what there is.**
+D567; the maker's name in the credits, D570). Of its 661 requirements 660 are done with evidence and one is
+cut with its reason (MS-003). `npm run verify` is green from a clean clone with all of it in but that name
+(5c6b7c45, 15 of 15 steps). `docs/FINAL_REPORT.md` says what there is.**
 
 **What starts work again is the user's word:** an answer to something they were asked
 (`docs/KNOWN_ISSUES.md`, section 2, "Asked, and not answered yet"), a fault they report, or a new wish.
@@ -1079,6 +1079,8 @@ the work does not wait for the answer.
   which a bagel can be ordered.
 - S-5, the bagel in natural colours, is merged (2026-12-29; D567), as the user asked that day. Asked whether
   they should stay, the user answered the same day: "Bagel renkleri güzel" (the bagel's colours are nice).
+- The credits name the maker since 2026-12-30, as the user answered that day (D570): the marked place on the
+  title's page and at the foot of the ending's receipt is gone.
 - **The full verify with all of it in**, 2026-12-29, done at 16:07 UTC (main session): 5c6b7c45 cloned
   afresh, `npm ci` and `npm run verify` with nothing beside it: PASS, 15/15 steps, 11,086 s
   (`docs/VERIFY_REPORT.txt`). Of its 667 browser tests 650 passed, 17 are skipped by design and none failed;

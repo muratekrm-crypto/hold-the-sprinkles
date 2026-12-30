@@ -1,8 +1,10 @@
-// The credits page: the libraries, typefaces and tools the game is made with,
-// each with its licence. Names are proper names and are not translated. The
-// maker's name is a placeholder string ('credits.maker'), clearly marked, for
-// whoever ships the game to fill in. A content test checks that every package
-// in package.json is named here.
+// The credits page: the maker, and the libraries, typefaces and tools the game
+// is made with, each with its licence. Names are proper names and are not
+// translated. A content test checks that every package in package.json is
+// named here.
+
+/** The maker, named by the credits on the title and by those at the foot of the ending's receipt: the name the user gave for it (D570). */
+export const MAKER = 'Murat Ekrem Kanbay';
 
 export type CreditGroup = 'code' | 'type' | 'tools';
 

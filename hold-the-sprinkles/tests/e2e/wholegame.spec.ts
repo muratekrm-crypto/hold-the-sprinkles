@@ -13,6 +13,7 @@
 
 import type { Page } from '@playwright/test';
 import { SILENCE_SECONDS } from '../../src/app/finale.ts';
+import { MAKER } from '../../src/content/credits.ts';
 import { ENDING_SHOW } from '../../src/content/ending.ts';
 import { HOUSE_SEED } from '../../src/content/zones.ts';
 import { tIn } from '../../src/i18n/index.ts';
@@ -249,7 +250,7 @@ test('the whole game: a full shift played to the ending on the live game, then t
   await expect(paper.locator('.receipt-row', { hasText: t('receipt.removed') }).locator('.receipt-value')).toHaveText(TOTAL_SPRINKLES.toLocaleString('en-US'));
   await expect(paper.locator('.receipt-row', { hasText: t('receipt.shift') })).toHaveCount(1);
   await expect(paper).toContainText(t('receipt.bestMine'));
-  await expect(paper).toContainText(t('credits.maker'));
+  await expect(paper.locator('.receipt-credit-maker')).toHaveText(MAKER);
   expect(await paperTop(page)).toBe(0);
   await tick(page, ROLL_WAIT + 2);
   expect(await paperTop(page)).toBeGreaterThan(ROLL_SPEED * 1.5);

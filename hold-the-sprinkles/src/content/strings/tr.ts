@@ -1608,7 +1608,6 @@ export const TR: Record<StrKey, string> = {
 
   'credits.title': 'Emeği geçenler',
   'credits.made': 'Yapan',
-  'credits.maker': '[Yapımcının adı buraya gelecek]',
   'credits.code': 'Kullanılan yazılımlar',
   'credits.type': 'Yazı karakterleri',
   'credits.tools': 'Denetim araçları',
